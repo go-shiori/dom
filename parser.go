@@ -53,9 +53,19 @@ func Parse(r io.Reader) (*html.Node, error) {
 // normalizeTextEncoding convert text encoding from NFD to NFC.
 // It also remove soft hyphen since apparently it's useless in web.
 // See: https://web.archive.org/web/19990117011731/http://www.hut.fi/~jkorpela/shy.html
+//
+// Note: We use nested NewReader instead of transform.Chain because Chain
+// shares a single 4KB internal buffer between all transformers. When processing
+// text with many non-ASCII characters (e.g., Korean, Japanese, Vietnamese),
+// NFD normalization can significantly expand the text, causing the shared buffer
+// to overflow with "transform: short internal buffer" error. By using nested
+// NewReader, each transformer gets its own independent buffer, avoiding this issue.
 func normalizeTextEncoding(r io.Reader) io.Reader {
 	fnSoftHyphen := func(r rune) bool { return r == '\u00AD' }
 	softHyphenSet := runes.Predicate(fnSoftHyphen)
-	transformer := transform.Chain(norm.NFD, runes.Remove(softHyphenSet), norm.NFC)
-	return transform.NewReader(r, transformer)
+
+	r = transform.NewReader(r, norm.NFD)
+	r = transform.NewReader(r, runes.Remove(softHyphenSet))
+	r = transform.NewReader(r, norm.NFC)
+	return r
 }
