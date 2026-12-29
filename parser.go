@@ -15,16 +15,16 @@ import (
 )
 
 // FastParse parses html.Node from the specified reader without caring about
-// text encoding. It always assume that the input uses UTF-8 encoding.
+// text encoding. It always assumes that the input uses UTF-8 encoding.
 func FastParse(r io.Reader) (*html.Node, error) {
 	return html.Parse(r)
 }
 
 // Parse parses html.Node from the specified reader while converting the character
 // encoding into UTF-8. This function is useful to correctly parse web pages that
-// uses custom text encoding, e.g. web pages from Asian websites. However, since it
+// use custom text encoding, e.g. web pages from Asian websites. However, since it
 // has to detect charset before parsing, this function is quite slow and expensive
-// so if you sure the reader uses valid UTF-8, just use FastParse.
+// so if you are sure the reader uses valid UTF-8, just use FastParse.
 func Parse(r io.Reader) (*html.Node, error) {
 	// Split the reader using tee
 	content, err := ioutil.ReadAll(r)
@@ -50,8 +50,8 @@ func Parse(r io.Reader) (*html.Node, error) {
 	return html.Parse(r)
 }
 
-// normalizeTextEncoding convert text encoding from NFD to NFC.
-// It also remove soft hyphen since apparently it's useless in web.
+// normalizeTextEncoding converts text encoding from NFD to NFC.
+// It also removes soft hyphen since apparently it's useless in web.
 // See: https://web.archive.org/web/19990117011731/http://www.hut.fi/~jkorpela/shy.html
 func normalizeTextEncoding(r io.Reader) io.Reader {
 	fnSoftHyphen := func(r rune) bool { return r == '\u00AD' }

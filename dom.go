@@ -27,7 +27,7 @@ func QuerySelectorAll(doc *html.Node, selectors string) []*html.Node {
 	return cascadia.QueryAll(doc, matcher)
 }
 
-// QuerySelector returns the first document's element that match
+// QuerySelector returns the first document's element that matches
 // the specified group of selectors.
 func QuerySelector(doc *html.Node, selectors string) *html.Node {
 	matcher, err := cascadia.ParseGroup(selectors)
@@ -121,7 +121,7 @@ func GetElementsByClassName(doc *html.Node, classNames string) []*html.Node {
 
 // GetElementsByTagName returns a collection of all elements in the document with
 // the specified tag name, as an array of Node object.
-// The special tag "*" will represents all elements.
+// The special tag "*" represents all elements.
 func GetElementsByTagName(doc *html.Node, tagName string) []*html.Node {
 	var results []*html.Node
 	var finder func(*html.Node)
@@ -255,7 +255,7 @@ func TextContent(node *html.Node) string {
 }
 
 // InnerText in JS used to capture text from an element while excluding text from hidden
-// children. A child is hidden if it's computed width is 0, whether because its CSS (e.g
+// children. A child is hidden if its computed width is 0, whether because its CSS (e.g
 // `display: none`, `visibility: hidden`, etc), or if the child has `hidden` attribute.
 // Since we can't compute stylesheet, we only look at `hidden` attribute and inline style.
 //
@@ -398,7 +398,7 @@ func FirstElementChild(node *html.Node) *html.Node {
 	return nil
 }
 
-// PreviousElementSibling returns the the Element immediately prior
+// PreviousElementSibling returns the Element immediately prior
 // to the specified one in its parent's children list, or null if
 // the specified element is the first one in the list.
 func PreviousElementSibling(node *html.Node) *html.Node {
@@ -449,10 +449,10 @@ func PrependChild(node *html.Node, child *html.Node) {
 }
 
 // ReplaceChild replaces a child node within the given (parent) node.
-// If the new child is already exist in document, ReplaceChild() will move it
+// If the new child already exists in document, ReplaceChild() will move it
 // from its current position to replace old child. Returns both the new and old child.
 //
-// TODO: I'm note sure but I *think* there are some issues here. Check later I guess.
+// TODO: I'm not sure but I *think* there are some issues here. Check later I guess.
 func ReplaceChild(parent *html.Node, newChild *html.Node, oldChild *html.Node) (*html.Node, *html.Node) {
 	// Make sure parent is specified and not void
 	if parent == nil && !IsVoidElement(parent) {
@@ -501,7 +501,7 @@ func Clone(src *html.Node, deep bool) *html.Node {
 }
 
 // GetAllNodesWithTag is wrapper for GetElementsByTagName()
-// which allow to get several tags at once.
+// which allows getting several tags at once.
 func GetAllNodesWithTag(node *html.Node, tagNames ...string) []*html.Node {
 	var result []*html.Node
 	for i := 0; i < len(tagNames); i++ {
@@ -576,7 +576,7 @@ func SetInnerHTML(node *html.Node, rawHTML string) {
 	}
 }
 
-// IsVoidElement check whether a node can have any contents or not.
+// IsVoidElement checks whether a node can have any contents or not.
 // Return true if element is void (can't have any children).
 func IsVoidElement(n *html.Node) bool {
 	// If it's not element, it's void
